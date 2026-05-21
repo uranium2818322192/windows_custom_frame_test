@@ -3,7 +3,7 @@
 set rootDirectory=%~dp0
 set rootDirectory=%rootDirectory:\=/%
 
-set compilerFlags=/nologo /W4 /c /Od /Zi /DUNICODE /D_UNICODE
+set compilerFlags=/nologo /W4 /c /MP /Od /Zi /DUNICODE /D_UNICODE
 set linkerFlags=/nologo /Out:test.exe /INCREMENTAL:NO /OPT:REF /SUBSYSTEM:WINDOWS /MANIFEST:EMBED /MANIFESTINPUT:"%rootDirectory%test.manifest" /DEBUG:FULL kernel32.lib user32.lib dwmapi.lib d3d12.lib dxgi.lib
 
 if not defined visualStudioPath (
@@ -32,7 +32,6 @@ for %%e in (obj, exe, pdb) do if exist *.%%e del *.%%e /q
 set sourceFiles=
 for /r "%rootDirectory%" %%i in (*.cpp) do (
 	set sourceFiles=!sourceFiles! %%i
-	echo %%i
 )
 cl %compilerFlags% !sourceFiles!
 
