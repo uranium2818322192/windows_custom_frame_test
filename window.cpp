@@ -58,6 +58,7 @@ LRESULT CALLBACK Window::procedure(HWND hWnd, UINT message, WPARAM wParam, LPARA
 				InterlockedExchange(&width, LOWORD(lParam));
 				InterlockedExchange(&height, HIWORD(lParam));
 				Renderer::resize(width, height);
+				InvalidateRect(hWnd, nullptr, true);
 			}
 			return 0;
 		}
@@ -133,7 +134,7 @@ void Window::init(HINSTANCE hInstance)
 	icon = LoadIconW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(1));
 
 	classEx.cbSize = sizeof(WNDCLASSEX);
-	classEx.style = CS_OWNDC | CS_HREDRAW | CS_VREDRAW;
+	classEx.style = CS_OWNDC;
 	classEx.lpfnWndProc = procedure;
 	classEx.cbClsExtra = 0;
 	classEx.cbWndExtra = 0;
